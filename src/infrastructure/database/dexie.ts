@@ -21,10 +21,10 @@ export class MateKidsDB extends Dexie {
       students: 'id',
       topics: 'id, order',
       lessons: 'id, topicId, order',
-      exercises: 'id, topicId, lessonId, difficulty',
+      exercises: 'id, topicId, lessonId, difficulty, [topicId+difficulty]',
       studySessions: 'id, studentId, startedAt',
       studentAnswers: 'id, exerciseId, topicId, sessionId, answeredAt',
-      topicProgress: 'id, studentId, topicId',
+      topicProgress: 'id, studentId, topicId, [studentId+topicId]',
       settings: 'id, studentId',
     })
   }
