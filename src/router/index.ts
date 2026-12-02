@@ -40,6 +40,17 @@ const router = createRouter({
         },
       ],
     },
+    // Pantallas de pantalla completa (sin AppLayout)
+    {
+      path: '/exercise',
+      name: 'exercise',
+      component: () => import('@/views/ExerciseView.vue'),
+    },
+    {
+      path: '/diagnostic',
+      name: 'diagnostic',
+      component: () => import('@/views/DiagnosticView.vue'),
+    },
   ],
 })
 

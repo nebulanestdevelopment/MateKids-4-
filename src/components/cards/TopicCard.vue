@@ -1,6 +1,6 @@
 <template>
   <RouterLink
-    :to="`/learn?topic=${topic.id}`"
+    :to="{ name: 'learn', query: { topic: topic.id } }"
     class="group flex items-center gap-4 p-4 bg-surface rounded-2xl border border-border-soft
            shadow-sm hover:shadow-md hover:border-brand/30 transition-all active:scale-[.98]
            min-h-[80px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
