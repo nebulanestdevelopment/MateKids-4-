@@ -33,6 +33,11 @@ const router = createRouter({
           name: 'profile',
           component: () => import('@/views/ProfileView.vue'),
         },
+        {
+          path: '/lesson/:id',
+          name: 'lesson',
+          component: () => import('@/views/LessonView.vue'),
+        },
       ],
     },
   ],
