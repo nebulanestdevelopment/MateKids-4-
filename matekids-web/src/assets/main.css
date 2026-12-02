@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap');
+
+@theme {
+  --color-brand: #2563EB;
+  --color-turquoise: #13B8A6;
+  --color-solar: #FFD166;
+  --color-coral: #FF746C;
+  --color-violet: #8B6DE9;
+  --color-space: #102D50;
+  --color-background: #F5F8FF;
+  --color-surface: #FFFFFF;
+  --color-text-primary: #19324D;
+  --color-text-secondary: #64748B;
+  --color-border-soft: #E2EAF4;
+  --color-success: #15803D;
+  --color-error: #DC4C4C;
+
+  --font-family-sans: 'Nunito', system-ui, sans-serif;
+
+  --radius-card: 1rem;
+  --radius-btn: 0.75rem;
+}
+
+:root { color-scheme: light; }
+
+html {
+  min-width: 320px;
+  background: #F5F8FF;
+  font-family: 'Nunito', system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  color: #19324D;
+  background: #F5F8FF;
+}
+
+#app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
