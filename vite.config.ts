@@ -49,6 +49,26 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/vue') || id.includes('node_modules/@vue') || id.includes('node_modules/pinia')) {
+            return 'vue-core'
+          }
+          if (id.includes('node_modules/dexie')) {
+            return 'dexie'
+          }
+          if (id.includes('node_modules/lucide-vue-next')) {
+            return 'lucide'
+          }
+          if (id.includes('node_modules/zod')) {
+            return 'zod'
+          }
+        },
+      },
+    },
+  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
