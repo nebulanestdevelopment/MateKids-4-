@@ -94,6 +94,7 @@ import { ExerciseRepository } from '@/infrastructure/repositories/ExerciseReposi
 import { LessonRepository } from '@/infrastructure/repositories/LessonRepository'
 import { TopicRepository } from '@/infrastructure/repositories/TopicRepository'
 import { pickExercises } from '@/domain/engines/exerciseEngine'
+import { useProgressStore } from '@/stores/progress'
 import MateBot from '@/components/robot/MateBot.vue'
 import MultipleChoice from '@/components/exercises/MultipleChoice.vue'
 import NumericInput from '@/components/exercises/NumericInput.vue'
@@ -109,6 +110,7 @@ const mcRef = ref<InstanceType<typeof MultipleChoice> | null>(null)
 const numRef = ref<InstanceType<typeof NumericInput> | null>(null)
 const showResults = ref(false)
 const topicLabel = ref('')
+const progressStore = useProgressStore()
 
 const robotMessage = computed(() => {
   if (!sessionStore.lastAnswer) return '¡Piensa bien antes de responder!'
@@ -131,8 +133,18 @@ onMounted(async () => {
       topicLabel.value = topic?.title ?? ''
     }
   } else if (topicId) {
-    const pool = await ExerciseRepository.getByTopic(topicId)
-    exercises = pickExercises(pool, 10)
+    // Usar dificultad recomendada por el motor adaptativo
+    if (studentStore.student) {
+      await progressStore.refresh(studentStore.student.id)
+    }
+    const summary = progressStore.topicSummaries[topicId]
+    const difficulty = summary?.recommendedDifficulty ?? 1
+    const pool = difficulty < 3
+      ? await ExerciseRepository.getByDifficulty(topicId, difficulty)
+      : await ExerciseRepository.getByTopic(topicId)
+    // Si hay pocos en el nivel recomendado, complementar con el pool completo
+    const fullPool = pool.length >= 5 ? pool : await ExerciseRepository.getByTopic(topicId)
+    exercises = pickExercises(fullPool, 10)
     const topic = await TopicRepository.getById(topicId)
     topicLabel.value = topic?.title ?? ''
   }

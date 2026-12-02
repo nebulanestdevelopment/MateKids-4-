@@ -3,6 +3,7 @@ import { ref, computed } from 'vue'
 import { db } from '@/infrastructure/database/dexie'
 import { StudentAnswerRepository } from '@/infrastructure/repositories/StudentAnswerRepository'
 import { validateAnswer, calcAccuracy } from '@/domain/rules/mathValidator'
+import { useProgressStore } from './progress'
 import type { Exercise, StudySession } from '@/infrastructure/database/schema'
 
 export interface AnsweredQuestion {
@@ -71,6 +72,10 @@ export const useExerciseSessionStore = defineStore('exerciseSession', () => {
     }
 
     await StudentAnswerRepository.save(record)
+
+    // Actualiza progreso del tema en segundo plano
+    const progressStore = useProgressStore()
+    progressStore.updateAfterAnswer(session.value.studentId, ex.topicId).catch(() => {})
 
     const result: AnsweredQuestion = { exercise: ex, givenAnswer, isCorrect, timeSeconds }
     answered.value.push(result)
